@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Timeline</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+        body {
+            background-color: #f6e58d; /* pastel yellow bg */
+            font-family: 'Roboto', sans-serif;
+            color: #333;
+            margin: 0;
+            padding: 50px 0;
+            overflow-x: hidden;
+        }
+
+        h1 { text-align: center; color: #f0932b; font-size: 2.5rem; margin-bottom: 50px;}
+
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* The central line */
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: #f0932b;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+            border-radius: 5px;
+        }
+
+        /* Timeline Element Container */
+        .container {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+            box-sizing: border-box;
+            opacity: 0; /* for animation */
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        /* Slide in classes via JS */
+        .container.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Circles on the timeline */
+        .container::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            right: -12.5px;
+            background-color: white;
+            border: 4px solid #f0932b;
+            top: 20px;
+            border-radius: 50%;
+            z-index: 1;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        /* Left and Right Alignment */
+        .left { left: 0; }
+        .right { left: 50%; }
+
+        /* Fix circle for right side */
+        .right::after {
+            left: -12.5px;
+        }
+
+        /* Actual Content Box */
+        .content {
+            padding: 20px 30px;
+            background-color: white;
+            position: relative;
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .content h2 { margin-top: 0; color: #f0932b;}
+        .content span { display: block; font-weight: bold; color: #aaa; margin-bottom: 15px;}
+        .content p { line-height: 1.6; margin-bottom: 0; color: #555;}
+
+        /* Media queries for narrow screens */
+        @media screen and (max-width: 600px) {
+            .timeline::after { left: 31px; }
+
+            .container {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+
+            .container::after {
+                left: 18.5px;
+            }
+
+            .right { left: 0%; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>Project Milestones</h1>
+
+    <div class="timeline">
+        <div class="container left">
+            <div class="content">
+                <h2>Idea Generation</h2>
+                <span>Jan 2023</span>
+                <p>Brainstorming sessions to outline the vision, scope, and target audience for the new application. Initial wireframes were sketched on whiteboards.</p>
+            </div>
+        </div>
+        
+        <div class="container right">
+            <div class="content">
+                <h2>Design Phase</h2>
+                <span>Mar 2023</span>
+                <p>Created high-fidelity mockups using Figma. Developed the design system including color palettes, typography, and reusable UI components.</p>
+            </div>
+        </div>
+        
+        <div class="container left">
+            <div class="content">
+                <h2>Development Starts</h2>
+                <span>Jun 2023</span>
+                <p>Frontend and backend teams started architecting the codebase. We chose React Native for mobile and Node.js for the API servers.</p>
+            </div>
+        </div>
+        
+        <div class="container right">
+            <div class="content">
+                <h2>Beta Testing</h2>
+                <span>Oct 2023</span>
+                <p>Released the application to a closed group of 500 beta testers. Collected invaluable feedback to fix bugs and UX issues.</p>
+            </div>
+        </div>
+        
+        <div class="container left">
+            <div class="content">
+                <h2>Public Launch</h2>
+                <span>Dec 2023</span>
+                <p>The application is officially live on the App Store and Google Play! Marketing campaigns successfully drove 10,000 installs in the first week.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Scroll Animation Logic
+        const containers = document.querySelectorAll('.container');
+
+        function checkScroll() {
+            const triggerBottom = window.innerHeight / 5 * 4;
+
+            containers.forEach(container => {
+                const boxTop = container.getBoundingClientRect().top;
+
+                if(boxTop < triggerBottom) {
+                    container.classList.add('show');
+                } else {
+                    container.classList.remove('show');
+                }
+            });
+        }
+
+        // Run once to show initial elements on load
+        checkScroll();
+        
+        // Listen for scroll
+        window.addEventListener('scroll', checkScroll);
+    </script>
+</body>
+</html>
